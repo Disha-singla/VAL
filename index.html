@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Lakshya 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Trebuchet MS', cursive;
+    overflow: hidden;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 40px 35px;
+    border-radius: 30px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+    animation: fadeIn 1.2s ease;
+    position: relative;
+    z-index: 3;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 26px;
+}
+
+p {
+    color: #555;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 130px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: all 0.25s ease;
+}
+
+/* YES BUTTON */
+#yes {
+    background: #ff4d6d;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: pulse 1.8s infinite;
+}
+
+/* NO BUTTON */
+#no {
+    background: #ffd6dc;
+    color: #555;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* FINAL SCREEN */
+.final {
+    display: none;
+}
+
+img.main-photo {
+    width: 220px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    0%,100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.08); }
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 18px;
+    animation: floatUp 6s linear forwards;
+    opacity: 0.8;
+    z-index: 2;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* CURSOR HEARTS */
+.cursor-heart {
+    position: fixed;
+    pointer-events: none;
+    animation: fadeOut 1s forwards;
+    z-index: 4;
+}
+
+@keyframes fadeOut {
+    to {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+}
+
+/* BACKGROUND MEMORY PHOTOS */
+.memory {
+    position: fixed;
+    width: 140px;
+    background: white;
+    padding: 6px;
+    border-radius: 15px;
+    opacity: 0;
+    animation: memoryFloat 8s ease forwards;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    z-index: 1;
+}
+
+@keyframes memoryFloat {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(40px);
+    }
+    20% {
+        opacity: 0.35;
+    }
+    100% {
+        opacity: 0.25;
+        transform: scale(1) translateY(-60px);
+    }
+}
+
+.card {
+    animation: fadeIn 1.2s ease, glow 3s infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 25px 45px rgba(255,77,109,0.25);
+    }
+    50% {
+        box-shadow: 0 30px 60px rgba(255,77,109,0.45);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST SCREEN -->
+<div class="card" id="card">
+    <h1 id="typeText"></h1>
+
+    <p>
+        Lakshya, this is our <b>second Valentine together</b>  
+        and my <b>third Valentine overall</b>…  
+        yet loving you somehow feels newer and deeper every single day 🥹💖
+    </p>
+
+    <p>
+        You’ve been my support system, my safe place,  
+        and the person who stood by me through everything.
+    </p>
+
+    <p>
+        So I just wanted to ask you something simple… but from my whole heart.
+    </p>
+
+    <div class="buttons">
+        <button id="yes">Yes, always 💘</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <p style="font-size:12px; margin-top:10px;">
+        (The “No” button is a little shy… please be gentle)
+    </p>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="card final" id="final">
+    <h1>You chose me, Lakshya 💖</h1>
+
+    <p>
+        Loving you has been the safest and warmest feeling of my life.  
+        You’ve been my calm in chaos and my strength on days I felt weak.
+    </p>
+
+    <!-- <p>
+        Thank you for supporting me, believing in me,  
+        and loving me in a way that feels steady, gentle, and real.
+    </p> -->
+
+    <p>
+        I love you — not just today,  
+        but in quiet moments, hard days,  
+        and every future we’re yet to live 🌹
+    </p>
+
+    <img src="photo1.jpeg" class="main-photo" alt="Us 💕">
+
+    <p style="margin-top:15px;">
+        Happy Valentine’s Day, my love 💞
+    </p>
+</div>
+
+<script>
+/* TYPEWRITER TEXT */
+const text = "Will you be my Valentine, Lakshya? 🥰";
+let index = 0;
+
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 80);
+    }
+}
+typeEffect();
+
+/* FLOATING HEARTS */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 16 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+
+/* CURSOR HEARTS */
+document.addEventListener("mousemove", (e) => {
+    const heart = document.createElement("div");
+    heart.className = "cursor-heart";
+    heart.innerHTML = "💕";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+});
+
+/* SHY NO BUTTON */
+const noBtn = document.getElementById("no");
+const noTexts = [
+    "No 😳",
+    "Are you sure?",
+    "I’m shy 🙈",
+    "Please don’t",
+    "This hurts 💔",
+    "Think again?"
+];
+let n = 0;
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 260 - 130;
+    const y = Math.random() * 100 - 50;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    noBtn.innerText = noTexts[n % noTexts.length];
+    n++;
+});
+
+/* BACKGROUND MEMORY PHOTOS */
+const memories = [
+    "photo7.jpeg",
+    "photo2.jpeg",
+    "photo3.jpeg",
+    "photo4.jpeg",
+    "photo5.jpeg",
+    "photo6.jpeg",
+];
+
+function showMemories() {
+    setInterval(() => {
+        const img = document.createElement("img");
+        img.src = memories[Math.floor(Math.random() * memories.length)];
+        img.className = "memory";
+        img.style.left = Math.random() * 80 + "vw";
+        img.style.top = Math.random() * 60 + "vh";
+        img.style.transform += ` rotate(${Math.random() * 20 - 10}deg)`;
+        document.body.appendChild(img);
+        setTimeout(() => img.remove(), 8000);
+    }, 1800);
+}
+
+/* YES BUTTON */
+document.getElementById("yes").addEventListener("click", () => {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.6;
+    music.play();
+    for (let i = 0; i < 40; i++) {
+    const burst = document.createElement("div");
+    burst.innerHTML = "🎀";
+    burst.style.position = "fixed";
+    burst.style.left = "50vw";
+    burst.style.top = "50vh";
+    burst.style.fontSize = Math.random() * 20 + 15 + "px";
+    burst.style.animation = "floatUp 2.5s linear forwards";
+    document.body.appendChild(burst);
+    setTimeout(() => burst.remove(), 2500);
+}
+
+    document.getElementById("card").style.display = "none";
+    document.getElementById("final").style.display = "block";
+
+    showMemories();
+});
+</script>
+
+</body>
+</html>
